@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Um Natal pra Julinha</title>
+<style>
+:root{--bg:#14211d;--card:#fdf6ec;--ink:#2a1f1c;--red:#c8423b;--green:#2f6b52;--gold:#e9b95b;--soft:#f6e7d3}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:radial-gradient(circle at 50% 0,#244137,var(--bg) 70%) fixed;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+#app{max-width:440px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:14px 16px calc(16px + env(safe-area-inset-bottom));position:relative;z-index:1}
+#bar{display:flex;gap:4px;margin-bottom:14px}
+#bar i{flex:1;height:4px;border-radius:4px;background:#ffffff30}
+#bar i.on{background:var(--gold)}
+.tela{display:none;flex:1;flex-direction:column;justify-content:center}
+.tela.on{display:flex}
+.card{background:var(--card);border-radius:24px;padding:26px 20px;box-shadow:0 18px 40px #0006}
+.tela.on .card>*{animation:sobe .5s both}
+.tela.on .card>*:nth-child(2){animation-delay:.15s}.tela.on .card>*:nth-child(3){animation-delay:.35s}
+.tela.on .card>*:nth-child(4){animation-delay:.6s}.tela.on .card>*:nth-child(5){animation-delay:.85s}.tela.on .card>*:nth-child(6){animation-delay:1.1s}
+@keyframes sobe{from{opacity:0;transform:translateY(14px)}}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin-bottom:14px}
+h1{font-size:2rem}h2{font-size:1.55rem}
+p{line-height:1.55;margin-bottom:12px}
+.data{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.emoji{font-size:3.4rem;text-align:center;margin-bottom:8px}
+.centro{text-align:center}
+.chat{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.msg{max-width:84%;padding:9px 12px;border-radius:14px;font-size:.95rem;line-height:1.4;box-shadow:0 1px 2px #0002}
+.eu{align-self:flex-end;background:#d9fdd3;border-bottom-right-radius:4px}
+.ela{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.nota{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:.9rem}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:14px 22px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.prox{background:var(--red);color:#fff;width:100%;margin-top:14px}
+.volta{background:none;color:#ffffff99;font-weight:500;padding:12px;margin-top:6px;align-self:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.n{background:var(--green);color:#fff;border-radius:16px;padding:14px 8px;text-align:center}
+.n b{display:block;font-family:Georgia,serif;font-size:1.8rem;color:var(--gold)}
+.n span{font-size:.78rem}
+ul{list-style:none;margin-bottom:8px}
+li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #0002;font-size:.93rem;line-height:1.4}
+.op{display:block;width:100%;background:#fff;border:2px solid #0001;margin-bottom:8px;color:var(--ink)}
+.op.certo{background:var(--green);color:#fff}.op.errado{background:var(--red);color:#fff}
+#retorno{min-height:2.8em;font-size:.9rem;text-align:center}
+.polaroid{background:#fff;padding:10px 10px 12px;box-shadow:0 6px 16px #0003;transform:rotate(-2deg);margin:6px auto 16px;width:88%;text-align:center;font-size:.8rem}
+.polaroid .f{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#eee,#eee 12px,#e4e4e4 12px,#e4e4e4 24px);display:flex;align-items:center;justify-content:center;font-size:2.4rem;margin-bottom:8px;overflow:hidden}
+.polaroid img{width:100%;height:100%;object-fit:cover}
+#arena{position:relative;height:170px;margin-top:8px}
+#sim,#nao{position:absolute;transition:left .2s,top .2s;white-space:nowrap}
+#sim{background:var(--green);color:#fff;left:8%;top:20px;z-index:1}
+#nao{background:#ddd;left:60%;top:20px}
+.fx{position:fixed;top:-30px;pointer-events:none;z-index:0;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.tela.on .card>*{animation:sobe .5s both}
+.card{position:relative;overflow:hidden}
+.m{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:0 8px 20px #0004;margin:8px auto}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both!important}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-20deg)}}
+.treme{animation:treme .5s 2!important}
+@keyframes treme{20%{transform:translateX(-10px) rotate(-1deg)}60%{transform:translateX(10px) rotate(1deg)}}
+.dig{color:#888;letter-spacing:3px}
+.predios{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.predios button{font-size:3.2rem;background:#fff;border-radius:16px;padding:12px}
+.ceu{position:relative;height:90px;border-radius:14px;background:linear-gradient(#8fd0ff,#d8f0ff);overflow:hidden;margin-bottom:12px;transition:background 1s}
+.ceu span{position:absolute;top:24px;font-size:2.4rem;animation:voa 4s linear infinite}
+@keyframes voa{from{left:110%}to{left:-20%}}
+.rua{position:relative;height:70px;border-radius:14px;background:#555;margin-bottom:12px;border-bottom:10px solid #bbb}
+.rua span{position:absolute;left:4%;top:8px;font-size:2.4rem;transition:left 1.6s,top .4s;display:inline-block;transform:scaleX(-1)}
+.sec{background:var(--gold);color:var(--ink);width:100%}
+.mesa{height:175px;display:flex;align-items:center;justify-content:center;position:relative}
+.mouse{position:absolute;font-size:5rem;background:none;transition:transform .7s;z-index:2}
+.mouse.fora{transform:translate(-115px,-30px) rotate(-40deg)}
+.dedo{position:relative;display:inline-block}.dedo b{position:absolute;right:-8px;bottom:0;font-size:3rem}
+.final{background:#101a2e;color:#fdf6ec;min-height:420px;display:flex;flex-direction:column;justify-content:center}
+.final p{font-family:Georgia,serif;font-size:1.18rem;text-align:center;opacity:0;transition:opacity 1.4s,transform 1.4s;transform:translateY(10px)}
+.final p.v{opacity:1;transform:none}
+
+.tela.on .card>*{animation:sobe .5s both}
+.card{position:relative;overflow:hidden}
+.m{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:0 8px 20px #0004;margin:8px auto}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both!important}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-20deg)}}
+.treme{animation:treme .5s 2!important}
+@keyframes treme{20%{transform:translateX(-10px) rotate(-1deg)}60%{transform:translateX(10px) rotate(1deg)}}
+.dig{color:#888;letter-spacing:3px}
+.predios{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.predios button{font-size:3.2rem;background:#fff;border-radius:16px;padding:12px}
+.ceu{position:relative;height:90px;border-radius:14px;background:linear-gradient(#8fd0ff,#d8f0ff);overflow:hidden;margin-bottom:12px;transition:background 1s}
+.ceu span{position:absolute;top:24px;font-size:2.4rem;animation:voa 4s linear infinite}
+@keyframes voa{from{left:110%}to{left:-20%}}
+.rua{position:relative;height:70px;border-radius:14px;background:#555;margin-bottom:12px;border-bottom:10px solid #bbb}
+.rua span{position:absolute;left:4%;top:8px;font-size:2.4rem;transition:left 1.6s,top .4s;display:inline-block;transform:scaleX(-1)}
+.sec{background:var(--gold);color:var(--ink);width:100%}
+.mesa{height:175px;display:flex;align-items:center;justify-content:center;position:relative}
+.mouse{position:absolute;font-size:5rem;background:none;transition:transform .7s;z-index:2}
+.mouse.fora{transform:translate(-115px,-30px) rotate(-40deg)}
+.dedo{position:relative;display:inline-block}.dedo b{position:absolute;right:-8px;bottom:0;font-size:3rem}
+.final{background:#101a2e;color:#fdf6ec;min-height:420px;display:flex;flex-direction:column;justify-content:center}
+.final p{font-family:Georgia,serif;font-size:1.18rem;text-align:center;opacity:0;transition:opacity 1.4s,transform 1.4s;transform:translateY(10px)}
+.final p.v{opacity:1;transform:none}
+
+.env{display:block;margin:0 auto 10px;background:none;font-size:6rem;padding:0;animation:pulsa 1.4s infinite}@keyframes pulsa{50%{transform:scale(1.12) rotate(-6deg)}}
+
+.tela.on .card>*{animation:sobe .5s both}
+.card{position:relative;overflow:hidden}
+.m{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:0 8px 20px #0004;margin:8px auto}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both!important}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-20deg)}}
+.treme{animation:treme .5s 2!important}
+@keyframes treme{20%{transform:translateX(-10px) rotate(-1deg)}60%{transform:translateX(10px) rotate(1deg)}}
+.dig{color:#888;letter-spacing:3px}
+.predios{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.predios button{font-size:3.2rem;background:#fff;border-radius:16px;padding:12px}
+.ceu{position:relative;height:90px;border-radius:14px;background:linear-gradient(#8fd0ff,#d8f0ff);overflow:hidden;margin-bottom:12px;transition:background 1s}
+.ceu span{position:absolute;top:24px;font-size:2.4rem;animation:voa 4s linear infinite}
+@keyframes voa{from{left:110%}to{left:-20%}}
+.rua{position:relative;height:70px;border-radius:14px;background:#555;margin-bottom:12px;border-bottom:10px solid #bbb}
+.rua span{position:absolute;left:4%;top:8px;font-size:2.4rem;transition:left 1.6s,top .4s;display:inline-block;transform:scaleX(-1)}
+.sec{background:var(--gold);color:var(--ink);width:100%}
+.mesa{height:175px;display:flex;align-items:center;justify-content:center;position:relative}
+.mouse{position:absolute;font-size:5rem;background:none;transition:transform .7s;z-index:2}
+.mouse.fora{transform:translate(-115px,-30px) rotate(-40deg)}
+.dedo{position:relative;display:inline-block}.dedo b{position:absolute;right:-8px;bottom:0;font-size:3rem}
+.final{background:#101a2e;color:#fdf6ec;min-height:420px;display:flex;flex-direction:column;justify-content:center}
+.final p{font-family:Georgia,serif;font-size:1.18rem;text-align:center;opacity:0;transition:opacity 1.4s,transform 1.4s;transform:translateY(10px)}
+.final p.v{opacity:1;transform:none}
+
+.env{display:block;margin:0 auto 10px;background:none;font-size:6rem;padding:0;animation:pulsa 1.4s infinite}@keyframes pulsa{50%{transform:scale(1.12) rotate(-6deg)}}
+
+.tela.on .card>*{animation:sobe .5s both}
+.card{position:relative;overflow:hidden}
+.m{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:0 8px 20px #0004;margin:8px auto}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both!important}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-20deg)}}
+.treme{animation:treme .5s 2!important}
+@keyframes treme{20%{transform:translateX(-10px) rotate(-1deg)}60%{transform:translateX(10px) rotate(1deg)}}
+.dig{color:#888;letter-spacing:3px}
+.predios{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.predios button{font-size:3.2rem;background:#fff;border-radius:16px;padding:12px}
+.ceu{position:relative;height:90px;border-radius:14px;background:linear-gradient(#8fd0ff,#d8f0ff);overflow:hidden;margin-bottom:12px;transition:background 1s}
+.ceu span{position:absolute;top:24px;font-size:2.4rem;animation:voa 4s linear infinite}
+@keyframes voa{from{left:110%}to{left:-20%}}
+.rua{position:relative;height:70px;border-radius:14px;background:#555;margin-bottom:12px;border-bottom:10px solid #bbb}
+.rua span{position:absolute;left:4%;top:8px;font-size:2.4rem;transition:left 1.6s,top .4s;display:inline-block;transform:scaleX(-1)}
+.sec{background:var(--gold);color:var(--ink);width:100%}
+.mesa{height:175px;display:flex;align-items:center;justify-content:center;position:relative}
+.mouse{position:absolute;font-size:5rem;background:none;transition:transform .7s;z-index:2}
+.mouse.fora{transform:translate(-115px,-30px) rotate(-40deg)}
+.dedo{position:relative;display:inline-block}.dedo b{position:absolute;right:-8px;bottom:0;font-size:3rem}
+.final{background:#101a2e;color:#fdf6ec;min-height:420px;display:flex;flex-direction:column;justify-content:center}
+.final p{font-family:Georgia,serif;font-size:1.18rem;text-align:center;opacity:0;transition:opacity 1.4s,transform 1.4s;transform:translateY(10px)}
+.final p.v{opacity:1;transform:none}
+
+.tela.on .card{animation:entra .7s cubic-bezier(.2,.9,.3,1.2)}@keyframes entra{from{opacity:0;transform:perspective(800px) rotateY(70deg) scale(.8)}}
+.treno{position:fixed;top:18vh;left:100vw;font-size:2.6rem;white-space:nowrap;z-index:9;pointer-events:none;animation:treno 1.2s linear forwards}@keyframes treno{to{transform:translateX(-200vw) translateY(-6vh)}}
+#noel{display:flex;gap:10px;align-items:flex-start;background:#8e2622;color:#fff;border:2px solid #fff;border-radius:18px;padding:10px 12px;margin-bottom:10px;font-size:.88rem;line-height:1.4}#noel[hidden]{display:none}#noel span{font-size:2rem;animation:pulsa 1.6s infinite}#noel p{margin:0}
+#mute{position:fixed;right:10px;bottom:10px;z-index:8;background:#ffffff22;padding:10px 13px}
+#luzes{display:flex;justify-content:space-between;margin-bottom:8px}#luzes i{width:9px;height:13px;border-radius:50%;animation:pisca 1.2s infinite alternate}#luzes i:nth-child(3n){background:#ff6b6b}#luzes i:nth-child(3n+1){background:#ffd36b;animation-delay:.4s}#luzes i:nth-child(3n+2){background:#7ee0a8;animation-delay:.8s}@keyframes pisca{from{opacity:.25}to{box-shadow:0 0 10px currentColor}}
+.qr{display:grid;grid-template-columns:repeat(11,1fr);gap:1px;width:200px;height:200px;margin:8px auto;background:#fff;border-radius:6px;padding:10px;position:relative;overflow:hidden}.qr i{background:#fff}.qr i.p{background:#222}.qr.scan::after{content:"";position:absolute;left:0;right:0;height:5px;background:#e33;box-shadow:0 0 14px #e33;animation:scan .7s ease-in-out 2 alternate}@keyframes scan{from{top:0}to{top:96%}}
+.aviao{font-size:4rem;animation:volta 2.2s ease-in-out infinite}@keyframes volta{25%{transform:translate(90px,-20px) rotate(20deg)}75%{transform:translate(-90px,10px) rotate(-20deg)}}
+.fp{margin:10px auto}.fp img{width:100%;height:auto;max-height:320px}.fp figcaption{margin-top:6px}
+.fogo{position:fixed;width:7px;height:7px;border-radius:50%;z-index:9;pointer-events:none;animation:fogo 1.1s ease-out forwards}@keyframes fogo{to{transform:translate(var(--x),var(--y));opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.treno,.fogo{display:none}}
+</style></head><body>
+<main id="app"><div id="luzes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="bar"></div>
+<div id="noel" aria-live="polite" hidden><span>🎅</span><p></p></div>
+<section class="tela on"><div class="card" id="c"></div></section><button class="volta" id="volta">← voltar</button></main>
+<button id="mute" aria-label="Ligar ou desligar o som">🔊</button>
+<script>
+const IMG={beagle:'img/beagle.jpg',pug:'img/pug.jpg',sono:'img/sono.jpg',chimp:'img/chimp.jpg',grito:'img/grito.jpg',susto:'img/susto.jpg'};
+const GORILA=`<svg viewBox="0 0 200 190" width="165" role="img" aria-label="Gorila mostrando o dedo do meio">
+<path d="M30 190Q25 110 95 108Q165 110 160 190Z" fill="#2f2f35"/>
+<circle cx="52" cy="58" r="12" fill="#2f2f35"/><circle cx="138" cy="58" r="12" fill="#2f2f35"/>
+<path d="M50 70Q48 14 95 14Q142 14 140 70Q146 122 95 122Q44 122 50 70Z" fill="#35353c"/>
+<path d="M66 56Q80 44 95 58Q110 44 124 56Q132 70 118 78Q134 112 95 112Q56 112 72 78Q58 70 66 56Z" fill="#77706c"/>
+<path d="M66 56L91 64M124 56L99 64" stroke="#1b1b1f" stroke-width="6" stroke-linecap="round"/>
+<circle cx="80" cy="69" r="4"/><circle cx="110" cy="69" r="4"/><ellipse cx="88" cy="87" rx="4" ry="3"/><ellipse cx="102" cy="87" rx="4" ry="3"/>
+<path d="M82 101Q95 96 108 101" stroke="#1b1b1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M150 190Q185 175 172 130" stroke="#2f2f35" stroke-width="28" fill="none" stroke-linecap="round"/>
+<g fill="#77706c" stroke="#2f2f35" stroke-width="3"><rect x="164" y="52" width="17" height="66" rx="8"/><rect x="149" y="96" width="17" height="34" rx="8"/><rect x="179" y="96" width="17" height="34" rx="8"/><rect x="150" y="112" width="45" height="34" rx="14"/></g></svg>`;
+const $=s=>document.querySelector(s),c=$('#c');
+let at=0,timers=[],pontos=0,qi=0;
+const depois=(ms,f)=>timers.push(setTimeout(f,ms));
+const bicho=k=>`<img class="m pop" src="${IMG[k]}" alt="">`;
+const data=d=>`<div class="data">${d}</div>`;
+function prox(t='Continua'){if($('#px'))return;const b=document.createElement('button');b.className='prox pop';b.id='px';b.textContent=t;b.onclick=()=>ir(at+1);c.appendChild(b)}
+function add(h){c.insertAdjacentHTML('beforeend',h)}
+function treme(){c.classList.remove('treme');void c.offsetWidth;c.classList.add('treme')}
+function chuva(l,n=50){for(let i=0;i<n;i++)depois(i*50,()=>cair(l[i%l.length]))}
+function cair(x){const s=document.createElement('span');s.className='fx';s.textContent=x;s.style.left=Math.random()*95+'vw';s.style.fontSize=(10+Math.random()*18)+'px';s.style.animationDuration=(3+Math.random()*4)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),7500)}
+function conversa(lista,fim){const ch=$('.chat');let t=500;lista.forEach(([q,x])=>{
+if(q==='ela'){depois(t,()=>ch.insertAdjacentHTML('beforeend','<div class="msg ela dig">•••</div>'));t+=900}
+depois(t,()=>{ch.querySelector('.dig')?.remove();ch.insertAdjacentHTML('beforeend',`<div class="msg ${q} pop">${x}</div>`)});t+=800});depois(t,fim)}
+function fujao(b,falas,fim){let n=0;const foge=e=>{if(n>=falas.length)return;e.preventDefault();b.textContent=falas[n];const p=[[-90,60],[90,20],[-70,-30],[80,70]][n%4];n++;b.style.transform=`translate(${p[0]}px,${p[1]}px)`;if(n===falas.length)depois(600,()=>b.style.transform='none')};
+b.style.transition='transform .2s';b.onpointerdown=foge;b.onmouseenter=foge;b.onclick=()=>{if(n>=falas.length)fim()}}
+
+const Q=[
+['O que a Julinha acha que atropelou na aula de carro?',['Uma galinha','O policial','A calçada'],0,'Segundo o pai, a galinha passa bem.'],
+['No apê novo, segundo ela, o travesseiro podia ser…',['Uma almofada','Um saco de arroz','Um pug'],1,'Pelo menos um dia seria útil.'],
+['Passar no psicotécnico prova cientificamente que…',['Ela dirige bem','Ela não é louca','Nada'],1,'O laudo é dela. Eu não assino.'],
+['Se tivesse um gay anão naquele consultório…',['Ela fazia amizade','Ela ia embora','Já tinha brigado'],2,'Paciência: 0%.'],
+['“Era só do gloss?” Qual é a verdade?',['Era só o gloss','Claro que não','Que gloss?'],1,'O gloss sempre foi desculpa. 🤫']];
+
+const CENAS=[
+()=>{add('<button class="env" id="env" aria-label="Romper o lacre">💌</button><h1 class="centro">Julinha, chegou uma coisa pra você</h1><p class="centro">Não é boleto, não é cobrança e não é chamado de TI.</p><p class="nota centro" id="t">Toca 3 vezes na carta pra romper o lacre</p>');
+let n=0;$('#env').onclick=()=>{treme();n++;if(n===1)$('#t').textContent='Mais forte, moça que passou no psicotécnico';if(n===2)$('#t').textContent='Quase…';if(n===3){$('#env').textContent='💝';chuva(['💌','✨'],24);$('#t').textContent='Abriu!';depois(900,()=>ir(1))}}},
+
+()=>{add(data('30 de outubro · 20:14')+'<h2>Toda grande história começa bonito.</h2><p>A nossa começou com um golpe.</p><div class="chat"></div>');
+conversa([['eu','Voce pode me dar 30 mil de crédito na marisol?'],['ela','Número errado….']],()=>{add(bicho('beagle')+'<p class="centro">Eu, rejeitado em 40 segundos.</p>');prox('Mas eu insisti')})},
+
+()=>{add(data('3 de novembro')+'<h2>Operação Bom Dia Discreto</h2><p>Imprimi um “bom dia” na empresa sem ninguém perceber. Escaneia aí.</p><button class="qr" id="qr" aria-label="Escanear QR code"></button><div id="r" class="centro"></div>');
+const q=$('#qr');for(let i=0;i<121;i++){const e=document.createElement('i');if((i*7+i%5)%3)e.className='p';q.appendChild(e)}
+q.onclick=()=>{q.onclick=null;q.classList.add('scan');depois(1500,()=>{q.remove();chuva(['☀️'],20);$('#r').innerHTML='<div class="emoji pop">☀️</div><p><b>BOM DIA!</b></p><div class="msg eu pop">100% discreto. Uma das minhas habilidades</div><div class="msg ela pop">quase que eu não vi aqui na mesa</div>';fala('Ela ainda respondeu fofo. Moça, não incentiva.');prox('Depois veio o rolê')})}},
+
+()=>{add(data('7 de novembro')+'<h2>Primeiro rolê. Vinho na mão. Só faltava um detalhe.</h2><p>Me ajuda: qual é o seu prédio?</p><div class="predios"><button>🏢</button><button>🏢</button><button>🏢</button></div><div id="r" class="centro" aria-live="polite"></div>');
+let erros=0;document.querySelectorAll('.predios button').forEach((b,i)=>b.onclick=()=>{
+if(i===1){b.textContent='🙋‍♀️';b.classList.add('pop');$('#r').innerHTML='<p><b>“Do meio kkk”</b></p><p>Pronto. Você já foi melhor nisso que eu.</p>';prox('Próximo rolê')}
+else{treme();b.textContent='❌';$('#r').innerHTML=bicho('pug')+'<p>Eu, todo arrumado, tocando no prédio errado'+(++erros>1?' DE NOVO':'')+'.</p>'}})},
+
+()=>{add(data('14 de novembro · aeroclube')+'<h2>Prometi aviões.</h2>'+foto('aeroclube','14/11')+'<div class="ceu" id="ceu"><span>✈️</span></div><p id="t">O sol tá forte. Passa o protetor aí!</p><button class="sec" id="pr">🧴 Passar protetor</button>');
+let n=0;const falas=['🧴 Apertar mais forte','🧴 Sacudir o tubo','🧴 Última tentativa'],efeito=['Pfff… saiu só ar.','Pfff… o tubo tá em casa, em Jaraguá.','Pfff… nem o tubo veio.'];
+$('#pr').onclick=()=>{treme();$('#t').textContent=efeito[n];if(n<2){$('#pr').textContent=falas[n];n++;return}
+$('#pr').remove();depois(900,()=>{$('#ceu').style.background='linear-gradient(#ff7a59,#ffd08a)';$('#t').innerHTML='<b>Entreguei queimaduras. 🦐</b><br>E a nossa foto? Eu ia pedir pra alguém tirar. Você entendeu que era pra tirar uma minha. Um sucesso total.';prox()})}},
+
+()=>{add(data('Schützen e o que veio depois')+'<h2>Você de Frida. Eu de Fritz infiltrado. 🍻</h2>'+foto('schutzen','Schützen')+'<p>Teve dança. E depois você apareceu com uma desculpa genial pra me beijar: um <b>gloss que arde</b>.</p><p>A única forma de eu “experimentar” era pegando direto da fonte. 💋</p><button class="sec" id="g">Experimentar o gloss</button><div id="r" class="centro"></div>');
+$('#g').onclick=()=>{treme();chuva(['💋','🔥'],36);$('#g').remove();$('#r').innerHTML='<div class="emoji pop">🥵</div><p><b>ARDEU.</b> Reclamei… e depois fiquei com saudade dele.</p><div class="msg ela pop">Julgue meus métodos, mas não julgue meus resultados kkk</div>';prox('Método aprovado')}},
+
+()=>{add(data('Prova do crime')+'<h2>Um dia normal. Fui usar meu mouse.</h2><p class="centro">Levanta ele aí 👇</p><div class="mesa"><div id="r"></div><button class="mouse" id="mo" aria-label="Levantar o mouse">🖱️</button></div><div id="t" class="centro"></div>');
+$('#mo').onclick=()=>{$('#mo').classList.add('fora');$('#r').innerHTML=`<div class="pop">${GORILA}</div>`;depois(700,()=>{$('#t').innerHTML='<p>Reconstituição dos fatos.<br>Tem gente que manda coração. Você manda isso. 🥰</p>';prox('Guardei a prova')})}},
+
+()=>{add(data('10 de dezembro · prova de carro')+'<h2>O grande dia.</h2><div class="rua"><span id="car">🚗</span></div><button class="sec" id="v">Dar a partida</button><div id="r" class="centro"></div>');
+$('#v').onclick=()=>{$('#v').remove();$('#car').style.left='75%';
+depois(1700,()=>{treme();$('#r').innerHTML=bicho('grito')+'<p><b>“TÁ QUERENDO SUBIR NA CALÇADA?!”</b></p>'});
+depois(4000,()=>{$('#r').innerHTML=bicho('susto')+'<p>Você, que estava na rua. Muito longe da calçada.</p>'});
+depois(6300,()=>{chuva(['🎉','🚗','🌷']);$('#r').innerHTML=foto('flores','10/12')+'<div class="emoji pop">🌷</div><p><b>PASSOU!</b> Eu nunca duvidei. Já o policial…</p>';prox()})}},
+
+()=>{add(data('26 de novembro')+'<h2>A vaquinha do meu aniversário</h2><p>Pedi um presente humilde. O que você acha que eu ganhei?</p><button class="op">Um Civic</button><button class="op">Um avião de isopor</button><div id="r" class="centro"></div>');
+const bs=[...c.querySelectorAll('.op')];bs[0].onclick=()=>{treme();bs[0].textContent='Um Civic ❌ (sonhou)';fala('Civic. Com que dinheiro, meu filho?')};
+bs[1].onclick=()=>{bs.forEach(b=>b.remove());$('#r').innerHTML='<div class="aviao">✈️</div><p><b>“Vai ganhar um avião de isopor”</b></p><p>Obrigado. O sonho de ser piloto começou.</p>';fala('Ele quer ser piloto, ela já deu a frota. Isso sim é apoio.');prox()}},
+
+()=>{add(data('24 de dezembro · hoje')+'<h2>Status atual da Julinha</h2><div class="emoji" id="bat">🔋</div><p class="centro">“Minha bateria social já acabou”</p><button class="sec" id="a">⏰ Acordar a Julinha</button><div id="r" class="centro"></div>');
+let n=0;const bat=['🔋','🪫','😴'],resp=['“Só mais 5 minutinhos”','“Não pretendo acordar tão cedo”'],bt=['⏰ Acordar de novo','📢 Acordar BEM alto'];
+$('#a').onclick=()=>{treme();if(n<2){$('#bat').textContent=bat[n+1];$('#r').innerHTML=`<p class="pop"><b>${resp[n]}</b></p>`;$('#a').textContent=bt[n];n++;return}
+$('#a').remove();$('#r').innerHTML=bicho('sono')+'<p>Desisto. 34 vezes falando de sono em 56 dias. É um talento.</p>';chuva(['💤'],24);prox('Acorda, tem quiz')}},
+
+()=>{const [p,ops,ok,piada]=Q[qi];add(data(`Quiz · ${qi+1} de ${Q.length}`)+`<h2>${p}</h2>`+ops.map(o=>`<button class="op">${o}</button>`).join('')+'<p id="r" class="centro" aria-live="polite"></p>');
+const bs=[...c.querySelectorAll('.op')];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.onclick=null);bs[ok].classList.add('certo','pop');
+if(i===ok){pontos++;chuva(['✨'],18)}else{b.classList.add('errado');treme()}
+$('#r').textContent=(i===ok?'Acertou! ':'Errou feio. ')+piada;
+const n=document.createElement('button');n.className='prox pop';n.textContent=qi<4?'Próxima':'Ver resultado';n.onclick=()=>{if(qi<4){qi++;ir(at);fala('')}else ir(at+1)};c.appendChild(n)})},
+
+()=>{add(`<div class="emoji pop">${pontos>3?'🏆':'🫣'}</div><h2 class="centro">${pontos} de 5</h2><p class="centro">${pontos===5?'Perfeito. Você prestou atenção mesmo, tô até emocionado.':pontos>2?'Passou. Igual no trabalho da faculdade: no susto.':'Reprovada. Mas pode chorar que o professor aqui revê.'}</p><p class="centro">Agora… apaga a luz que o resto é sério.</p>`);prox('Ver as provas')},
+
+()=>{add(data('Álbum')+'<h2>Provas de que aconteceu</h2><p>Foto juntos a gente ainda deve. Mas provas não faltam.</p><div class="album">'+foto('eu','O narrador não oficial')+foto('ela','Ela (a melhor parte)')+foto('momento1','A gente fez isso')+foto('momento2','E isso')+foto('momento3','E mais isso')+'</div><p class="nota centro">Vaga aberta: nossa primeira foto juntos, 2027.</p>');prox('🌙 Apagar a luz')},
+
+()=>{c.classList.add('final');const l=['Teve muita piada até aqui.','Quando eu ainda esperava a resposta da vaga, você disse:','<b>“Tomara q dê certo né”</b>','E teve uma noite em que você me mandou:','<b>“Avisa quando você chegar. Pode ser que eu já tenha dormido kkk”</b>','Parece pouca coisa.','Mas foi aí que eu percebi como é bom ter pra quem avisar.','Meu fim de ano teve emprego novo, cidade nova e casa nova.','E o que eu mais gostei de tudo isso…','foi ter você pra contar. 🤍'];
+add(l.map(x=>`<p>${x}</p>`).join(''));const ps=[...c.querySelectorAll('p')];ps.forEach((p,i)=>depois(400+i*2300,()=>p.classList.add('v')));depois(400+l.length*2300,()=>prox('Só mais uma coisa'))},
+
+()=>{add('<div class="centro"><div class="emoji pop">🍷</div><h2>Topa continuar me aguentando em 2027?</h2><p>Inclui vinho, rolê em Blumenau, eu tomando Skol Beats rosa e a nossa primeira foto juntos (dessa vez direito).</p><div style="height:150px;display:flex;gap:30px;justify-content:center;align-items:center"><button id="s" style="background:var(--green);color:#fff">Sim</button><button id="n" style="background:#ddd">Não</button></div></div>');
+$('#s').onclick=()=>ir(at+1);fujao($('#n'),['Número errado…','Tem certeza?','Olha o gorila 🦍','Tá, sim então'],()=>ir(at+1))},
+
+()=>{for(let k=0;k<6;k++)depois(k*700,fogos);chuva(['🤍','❤️','✨','🎄','🥂'],70);add('<div class="centro">'+data('Dessa vez não foi número errado')+'<div class="emoji pop">🎄🥂</div><h1>Feliz Natal, Julinha!</h1><p>Com comida boa, zero maionese, sono em dia e nada de marca de sol no pé.</p><h2>E um feliz 2027 ✨</h2><p>Que você tenha férias de verdade, menos gente te estressando e muita estrada (longe da calçada).</p><p>E quando chegar lá, me avisa. Mesmo que eu já tenha dormido.</p><p><b>Um beijo (com gloss),<br>Maciel 😘</b></p></div><button class="prox" id="d">Ver de novo</button>');$('#d').onclick=()=>{qi=0;pontos=0;ir(0)}}
+];
+
+const NOEL=['Ho ho ho. Abre logo, moça. Tenho um bilhão de casas e você aí fazendo charme.', 'Trinta mil de crédito. ESSA foi a cantada. E tem gente que ainda pergunta por que ele tava solteiro.', 'Um QR code gigante pra dar bom dia. Discretíssimo. Só faltou o carro de som.', 'Levou o vinho, levou a coragem… o endereço ele deixou em casa. Junto com o protetor, pelo visto.', 'Prometeu avião, entregou insolação. Nota dez, campeão.', 'Ih. Gloss que arde. Tapa o olho das renas.', 'Tem casal que troca aliança. Esses dois trocam gorila. Tá ótimo, cada um com seu romantismo.', 'Cuidado, galinhas de Santa Catarina. Ela agora tem CNH.', 'Queria um Civic. Ganhou isopor. Que bom gosto dessa menina, adorei.', 'Ela com sono. Que novidade. Alguém anota na ata.', 'Valendo. Sem cola, que eu tô vendo. Eu sempre tô vendo. É meio estranho, eu sei.', 'Vamos ver essa nota. Se for baixa, chora que o professor revê. Já funcionou uma vez, né?', 'Olha as provas do crime. Nenhuma foto juntos. Dois gênios.', 'Tá… o velho vai calar a boca agora. E não, não tô chorando. É neve no olho.', 'Pensa com carinho. O botão de não tá com problema. Que coincidência, né?', 'Feliz Natal, Julinha. Cuida dele. É besta, mas é um besta que gosta muito de você.'];
+let som=true,ac,tk,au;
+function cala(){clearInterval(tk);if(au){au.pause();au=null}}
+function blip(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=130+Math.random()*90;o.frequency.exponentialRampToValueAtTime(95,t+.07);g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.09)}catch(e){}}
+function fala(t,id){const b=$('#noel');cala();b.hidden=!t;if(!t)return;const p=b.querySelector('p');p.textContent='';let i=0,gravado=false;
+if(som&&id!==undefined){const n=String(id).padStart(2,'0'),tenta=ext=>{const a=new Audio(`audio/${n}.${ext}`);au=a;a.onplaying=()=>gravado=true;a.play().catch(()=>{if(au===a&&ext==='m4a')tenta('mp3')})};tenta('m4a')}
+tk=setInterval(()=>{p.textContent=t.slice(0,++i);if(som&&!gravado&&i%3===1&&/\p{L}/u.test(t[i-1]))blip();if(i>=t.length)clearInterval(tk)},42)}
+function sino(){if(!som)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();[1568,2093,1760].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+function treno(){sino();const d=document.createElement('div');d.className='treno';d.textContent='🎅🛷✨🦌🦌';document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+const foto=(n,l)=>`<figure class="polaroid fp"><img src="fotos/${n}.jpg" alt="${l}" onerror="this.parentNode.remove()"><figcaption>${l}</figcaption></figure>`;
+$('#mute').onclick=()=>{som=!som;$('#mute').textContent=som?'🔊':'🔇';if(!som)cala()};
+CENAS.forEach(()=>$('#bar').appendChild(document.createElement('i')));
+function ir(n){timers.forEach(clearTimeout);if(n!==at)treno();timers=[];at=n;c.className='card';c.innerHTML='';CENAS[n]();fala(NOEL[n]||'',n);[...$('#bar').children].forEach((b,i)=>b.classList.toggle('on',i<=n));$('#volta').style.visibility=n?'visible':'hidden';scrollTo(0,0)}
+$('#volta').onclick=()=>{if(c.querySelector('.op'))qi=0,pontos=0;ir(at-1)};
+setInterval(()=>{if(!document.hidden)cair('❄️')},900);
+ir(0);
+
+function fogos(){const x=10+Math.random()*80,y=8+Math.random()*50;for(let i=0;i<18;i++){const e=document.createElement('i'),a=i/18*6.283;e.className='fogo';e.style.left=x+'vw';e.style.top=y+'vh';e.style.setProperty('--x',Math.cos(a)*90+'px');e.style.setProperty('--y',Math.sin(a)*90+'px');e.style.background=['#e9b95b','#ff6b6b','#7ee0a8','#fff'][i%4];document.body.appendChild(e);setTimeout(()=>e.remove(),1100)}}
+
+</script></body></html>
