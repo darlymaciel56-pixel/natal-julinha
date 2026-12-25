@@ -212,7 +212,7 @@ conversa([['eu','Voce pode me dar 30 mil de crédito na marisol?'],['ela','Núme
 
 ()=>{add(data('3 de novembro')+'<h2>Operação Bom Dia Discreto</h2><p>Imprimi um “bom dia” na empresa sem ninguém perceber. Escaneia aí.</p><button class="qr" id="qr" aria-label="Escanear QR code"></button><div id="r" class="centro"></div>');
 const q=$('#qr');for(let i=0;i<121;i++){const e=document.createElement('i');if((i*7+i%5)%3)e.className='p';q.appendChild(e)}
-q.onclick=()=>{q.onclick=null;q.classList.add('scan');depois(1500,()=>{q.remove();chuva(['☀️'],20);$('#r').innerHTML='<div class="emoji pop">☀️</div><p><b>BOM DIA!</b></p><div class="msg eu pop">100% discreto. Uma das minhas habilidades</div><div class="msg ela pop">quase que eu não vi aqui na mesa</div>';fala('Ela ainda respondeu fofo. Moça, não incentiva.');prox('Depois veio o rolê')})}},
+q.onclick=()=>{q.onclick=null;q.classList.add('scan');depois(1500,()=>{q.remove();chuva(['☀️'],20);$('#r').innerHTML='<div class="emoji pop">☀️</div><p><b>BOM DIA!</b></p><div class="msg eu pop">100% discreto. Uma das minhas habilidades</div><div class="msg ela pop">quase que eu não vi aqui na mesa</div>';fala('Ela ainda respondeu fofo. Moça, não incentiva.','qr');prox('Depois veio o rolê')})}},
 
 ()=>{add(data('7 de novembro')+'<h2>Primeiro rolê. Vinho na mão. Só faltava um detalhe.</h2><p>Me ajuda: qual é o seu prédio?</p><div class="predios"><button>🏢</button><button>🏢</button><button>🏢</button></div><div id="r" class="centro" aria-live="polite"></div>');
 let erros=0;document.querySelectorAll('.predios button').forEach((b,i)=>b.onclick=()=>{
@@ -237,8 +237,8 @@ depois(4000,()=>{$('#r').innerHTML=bicho('susto')+'<p>Você, que estava na rua. 
 depois(6300,()=>{chuva(['🎉','🚗','🌷']);$('#r').innerHTML=foto('flores','10/12')+'<div class="emoji pop">🌷</div><p><b>PASSOU!</b> Eu nunca duvidei. Já o policial…</p>';prox()})}},
 
 ()=>{add(data('26 de novembro')+'<h2>A vaquinha do meu aniversário</h2><p>Pedi um presente humilde. O que você acha que eu ganhei?</p><button class="op">Um Civic</button><button class="op">Um avião de isopor</button><div id="r" class="centro"></div>');
-const bs=[...c.querySelectorAll('.op')];bs[0].onclick=()=>{treme();bs[0].textContent='Um Civic ❌ (sonhou)';fala('Civic. Com que dinheiro, meu filho?')};
-bs[1].onclick=()=>{bs.forEach(b=>b.remove());$('#r').innerHTML='<div class="aviao">✈️</div><p><b>“Vai ganhar um avião de isopor”</b></p><p>Obrigado. O sonho de ser piloto começou.</p>';fala('Ele quer ser piloto, ela já deu a frota. Isso sim é apoio.');prox()}},
+const bs=[...c.querySelectorAll('.op')];bs[0].onclick=()=>{treme();bs[0].textContent='Um Civic ❌ (sonhou)';fala('Civic. Com que dinheiro, meu filho?','civic')};
+bs[1].onclick=()=>{bs.forEach(b=>b.remove());$('#r').innerHTML='<div class="aviao">✈️</div><p><b>“Vai ganhar um avião de isopor”</b></p><p>Obrigado. O sonho de ser piloto começou.</p>';fala('Ele quer ser piloto, ela já deu a frota. Isso sim é apoio.','isopor');prox()}},
 
 ()=>{add(data('24 de dezembro · hoje')+'<h2>Status atual da Julinha</h2><div class="emoji" id="bat">🔋</div><p class="centro">“Minha bateria social já acabou”</p><button class="sec" id="a">⏰ Acordar a Julinha</button><div id="r" class="centro"></div>');
 let n=0;const bat=['🔋','🪫','😴'],resp=['“Só mais 5 minutinhos”','“Não pretendo acordar tão cedo”'],bt=['⏰ Acordar de novo','📢 Acordar BEM alto'];
@@ -265,12 +265,14 @@ $('#s').onclick=()=>ir(at+1);fujao($('#n'),['Número errado…','Tem certeza?','
 ];
 
 const NOEL=['Ho ho ho. Abre logo, moça. Tenho um bilhão de casas e você aí fazendo charme.', 'Trinta mil de crédito. ESSA foi a cantada. E tem gente que ainda pergunta por que ele tava solteiro.', 'Um QR code gigante pra dar bom dia. Discretíssimo. Só faltou o carro de som.', 'Levou o vinho, levou a coragem… o endereço ele deixou em casa. Junto com o protetor, pelo visto.', 'Prometeu avião, entregou insolação. Nota dez, campeão.', 'Ih. Gloss que arde. Tapa o olho das renas.', 'Tem casal que troca aliança. Esses dois trocam gorila. Tá ótimo, cada um com seu romantismo.', 'Cuidado, galinhas de Santa Catarina. Ela agora tem CNH.', 'Queria um Civic. Ganhou isopor. Que bom gosto dessa menina, adorei.', 'Ela com sono. Que novidade. Alguém anota na ata.', 'Valendo. Sem cola, que eu tô vendo. Eu sempre tô vendo. É meio estranho, eu sei.', 'Vamos ver essa nota. Se for baixa, chora que o professor revê. Já funcionou uma vez, né?', 'Olha as provas do crime. Nenhuma foto juntos. Dois gênios.', 'Tá… o velho vai calar a boca agora. E não, não tô chorando. É neve no olho.', 'Pensa com carinho. O botão de não tá com problema. Que coincidência, né?', 'Feliz Natal, Julinha. Cuida dele. É besta, mas é um besta que gosta muito de você.'];
-let som=true,ac,tk,au;
-function cala(){clearInterval(tk);if(au){au.pause();au=null}}
-function blip(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=130+Math.random()*90;o.frequency.exponentialRampToValueAtTime(95,t+.07);g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.09)}catch(e){}}
-function fala(t,id){const b=$('#noel');cala();b.hidden=!t;if(!t)return;const p=b.querySelector('p');p.textContent='';let i=0,gravado=false;
-if(som&&id!==undefined){const n=String(id).padStart(2,'0'),tenta=ext=>{const a=new Audio(`audio/${n}.${ext}`);au=a;a.onplaying=()=>gravado=true;a.play().catch(()=>{if(au===a&&ext==='m4a')tenta('mp3')})};tenta('m4a')}
-tk=setInterval(()=>{p.textContent=t.slice(0,++i);if(som&&!gravado&&i%3===1&&/\p{L}/u.test(t[i-1]))blip();if(i>=t.length)clearInterval(tk)},42)}
+let som=true,ac,tk,ultimo,liberado=false;
+const voz=new Audio();
+function cala(){clearInterval(tk);voz.pause()}
+function toca(id){if(!som||id===undefined)return;voz.src=`audio/${typeof id==='number'?String(id).padStart(2,'0'):id}.mp3`;voz.play().catch(()=>{})}
+function fala(t,id){const b=$('#noel');cala();ultimo=id;b.hidden=!t;if(!t)return;const p=b.querySelector('p');p.textContent='';let i=0;toca(id);
+tk=setInterval(()=>{p.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(tk)},55)}
+// o navegador só libera som depois do primeiro toque
+addEventListener('pointerdown',()=>{if(liberado)return;liberado=true;toca(ultimo)},{capture:true});
 function sino(){if(!som)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();[1568,2093,1760].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
 function treno(){sino();const d=document.createElement('div');d.className='treno';d.textContent='🎅🛷✨🦌🦌';document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
 const foto=(n,l)=>`<figure class="polaroid fp"><img src="fotos/${n}.jpg" alt="${l}" onerror="this.parentNode.remove()"><figcaption>${l}</figcaption></figure>`;
